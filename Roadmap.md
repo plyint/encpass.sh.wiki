@@ -1,4 +1,3 @@
-# Roadmap
 * allow locking of keys with a password
 * allow exporting of keys/secrets into a file using tar
 * allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
