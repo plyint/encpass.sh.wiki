@@ -2,6 +2,7 @@
 * allow exporting/importing of keys/secrets to/from a file using tar
 * allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
 * allow using encrypted keys (never storing the key in plaintext on disk) using ssh-agent, which then in turn can be used by encpass.sh to decrypt a key in memory. Requires the encpass.sh shell script to have programmatic interaction with ssh-agent.
+* allow using pass (https://www.passwordstore.org/) as an optional backend password store for encpass.sh. (Map to pass equivalent commands where there is overlap).  See issue [#10](https://github.com/ahnick/encpass.sh/issues/10).
 * add commandline support for management.  The following syntax (example commands are planned):
 ```
 encpass.sh lock (Locks all keys with a password)
