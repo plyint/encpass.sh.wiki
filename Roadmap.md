@@ -2,7 +2,7 @@
 * Allow exporting/importing of keys/secrets to/from a file using tar
 * Allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
 * Allow using encrypted keys (never storing the key in plaintext on disk) using ssh-agent, which then in turn can be used by encpass.sh to decrypt a key in memory. Requires the encpass.sh shell script to have programmatic interaction with ssh-agent.
-* Allow using pass (https://www.passwordstore.org/) as an optional backend password store for encpass.sh. (Map to pass equivalent commands where there is overlap).  See issue [#10](https://github.com/ahnick/encpass.sh/issues/10).
+* Allow using pass (https://www.passwordstore.org/) as an optional backend for encpass.sh. (Map to pass equivalent commands where there is overlap).  See issue [#10](https://github.com/ahnick/encpass.sh/issues/10).
 * Implement a backend extension system.
   * This will override the default openssl/local filesystem implementation with a new implementation specified by a new backend extension script named encpass-<backend>.sh
   * Official backends will be stored in the main repo under the /backends directory
