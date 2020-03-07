@@ -3,15 +3,15 @@
 * Allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
 * Allow using encrypted keys (never storing the key in plaintext on disk) using ssh-agent, which then in turn can be used by encpass.sh to decrypt a key in memory. Requires the encpass.sh shell script to have programmatic interaction with ssh-agent.
 * Implement a backend extension system.
-  * This will override the default openssl/local filesystem implementation with a new implementation specified by a new backend extension script named encpass-<backend>.sh
+  * This will override the default openssl/local filesystem implementation with a new implementation specified by a new backend extension script named encpass-(backend).sh
   * Official backends will be stored in the main repo under the /backends directory
   * One .encpass directory will be tied to exactly one backend in order to prevent confusion about which system a particular encpass setup is talking to.  If you want to use multiple encpass backends on a local machine then the user will simply change the ENCPASS_HOME_DIR environment variable to point to a new location that contains the new backend.
   * The indication of which backend a .encpass directory is tied to will be held in a hidden file within the .encpass directory called ".backend".
   * The .backend file will contain the name of the backend system
-  * encpass.sh will expect a backend script file to exist on the local path named "encpass-<backend>.sh" that it can invoke when passed commands
+  * encpass.sh will expect a backend script file to exist on the local path named "encpass-(backend).sh" that it can invoke when passed commands
   * backend extensions can override existing encpass.sh commands and functions or add new ones
   * To set the backend of .encpass directory call the following command:
-    * encpass.sh backend <backend_name>
+    * encpass.sh backend (backend_name)
   * If a backend already exists then prompt whether or not to overwrite it.  The default behavior should be NOT to overwrite it as it will make accessing secrets that have been created under this .encpass directory already inaccessible.  Possibly force user to remove all secrets in order to change?
   * Proposed backends:
     * keybase
