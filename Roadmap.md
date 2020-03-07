@@ -20,14 +20,9 @@
     * gpg/local filesystem
 * Add commandline support for management.  The following syntax (example commands are planned):
   * ~~encpass.sh lock (Locks all keys with a password)~~
-  * encpass.sh lock *.sh (Locks keys for labels ending in .sh with a password) 
-  * encpass.sh lock -k=~/.ssh/id_rsa.pub test.sh (locks key for the label test.sh with a public key)
-  * ~~encpass.sh unlock (Prompts for a password and then unlocks all keys, if some keys were locked with different passwords then it will unlock those keys that it is able to and list the ones it was not able to unlock)~~
-  * encpass.sh unlock *.sh (Prompts for a password and then unlocks keys for labels ending in .sh)
-  * encpass.sh unlock -k *.sh (Uses an agent (ssh-agent initially) to unlock the keys for labels ending in .sh)
-  * encpass.sh keygen -k=~/.ssh/id_rsa.pub test.sh (Generate a new AES 256 bit key that is itself encrypted by a specific public key, this is the same as locking with a key except it is done from the start)
-  * encpass.sh keygen -k=alice.pub,bob.pub test.sh (Generate a new AES 256 bit key that is itself encrypted by multiple public keys this is the same as locking with a multiple public keys except it is done from the start)
-  * encpass.sh keygen -p test.sh (Generate a new AES 256 bit key that is itself encrypted with a password, this is the same as locking with a password except it is done from the start)
+  * encpass.sh -k=/path/to/public.key lock (locks all keys with a public key)
+  * ~~encpass.sh unlock (Prompts for a password and then unlocks all keys)~~
+  * encpass.sh -k=/path/to/private.key unlock (Unlock all keys with a private key)
   * encpass.sh export test.sh test.tar
   * encpass.sh export *.sh all_scripts.tar (support wildcards in export)
   * encpass.sh export * everything.tar (export all labels)
