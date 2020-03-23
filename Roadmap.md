@@ -2,7 +2,7 @@
 * Allow exporting/importing of keys/secrets to/from a file using tar
 * Allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
 * Allow using encrypted keys (never storing the key in plaintext on disk) using ssh-agent, which then in turn can be used by encpass.sh to decrypt a key in memory. Requires the encpass.sh shell script to have programmatic interaction with ssh-agent.
-* Implement a backend extension system.
+* COMPLETED ~~Implement a backend extension system.~~
   * This will override the default openssl/local filesystem implementation with a new implementation specified by a new backend extension script named encpass-(backend).sh
   * Official backends will be stored in the main repo under the /backends directory
   * One .encpass directory will be tied to exactly one backend in order to prevent confusion about which system a particular encpass setup is talking to.  If you want to use multiple encpass backends on a local machine then the user will simply change the ENCPASS_HOME_DIR environment variable to point to a new location that contains the new backend.
@@ -18,6 +18,13 @@
     * pass - See issue [#10](https://github.com/ahnick/encpass.sh/issues/10).
     * keepassxc
     * gpg/local filesystem
+* Import/Export
+  * Support piping into encpass.sh via stdin for import
+  * Need to detect difference between piping in a tab delimited command file vs storing password
+  * Export secrets/keys using tar and gzip results
+  * Allow setting a password on the exported file
+  * If keys are exported, require password to be set
+* Batch command execution via stdin pipe
 * Add commandline support for management.  The following syntax (example commands are planned):
   * ~~encpass.sh lock (Locks all keys with a password)~~
   * encpass.sh -k=/path/to/public.key lock (locks all keys with a public key)
