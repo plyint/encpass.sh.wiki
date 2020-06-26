@@ -1,5 +1,5 @@
 * ~~Allow locking/unlocking of keys with a password~~
-* Allow exporting/importing of keys/secrets to/from a file using tar
+* ~~Allow exporting/importing of keys/secrets to/from a file using tar~~
 * Allow exporting process to lock keys with a different password or set of public keys (enables sharing keys with team without unlocking your own keys)
 * Allow using encrypted keys (never storing the key in plaintext on disk) using ssh-agent, which then in turn can be used by encpass.sh to decrypt a key in memory. Requires the encpass.sh shell script to have programmatic interaction with ssh-agent.
 * COMPLETED ~~Implement a backend extension system.~~
